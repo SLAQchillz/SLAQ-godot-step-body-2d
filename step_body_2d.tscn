@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4i676e07nn7j"]
+
+[ext_resource type="Script" uid="uid://dvb7kgt1gr152" path="res://addons/StepBody2D/step_body_2d.gd" id="1_b1wxn"]
+
+[node name="StepBody2D" type="Node2D" unique_id=1717338576]
+script = ExtResource("1_b1wxn")
