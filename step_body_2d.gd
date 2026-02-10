@@ -3,6 +3,9 @@
 
 extends Node2D
 
+signal direction_changed(Vector2)
+
+
 @export_group("Movement Settings")
 @export var step_distance	: float = 128.0
 @export var hold_time 		: float = 0.12
@@ -56,6 +59,7 @@ func _on_step_finished():
 	else:
 		is_first_step = true
 		state = State.IDLE
+		self.direction_changed.emit(Vector2.ZERO)
 
 
 func _process_idle(delta: float):
@@ -84,6 +88,8 @@ func _start_step(dir: Vector2):
 	var tween = self.create_tween()
 	
 	if is_first_step:
+		self.direction_changed.emit(dir)
+		
 		tween.tween_property(self, "global_position", end_pos, step_time) \
 				.set_trans(accel_transition) \
 				.set_ease(accel_ease)
